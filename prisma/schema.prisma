@@ -1,0 +1,18 @@
+datasource db {
+  provider = "postgresql"
+  // FIXME: REMOVE LATER
+  url = "postgresql://savoir:savoir@localhost:5432/savoir?schema=savoir"// env("DATABASE_URL") // env(VARIABLE)
+}
+
+generator client{
+  provider = "prisma-client-js"
+}
+
+model user {
+  id Int @id @default(autoincrement())
+  email String @unique
+  name String?
+  password String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
